@@ -1,0 +1,17 @@
+name: Print date
+
+# Запуск при кожному push у репозиторій
+on:
+  push:
+
+jobs:
+  print-date:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print current date
+        run: date
+
+      - name: Print push info
+        run: |
+          echo "Push by ${{ github.actor }} to branch ${{ github.ref_name }}"
+          echo "Commit: ${{ github.sha }}"
